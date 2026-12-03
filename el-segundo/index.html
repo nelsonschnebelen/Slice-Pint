@@ -94,7 +94,7 @@
       <p class="intro">Fields marked required are all we need to get started.</p>
 
       <div class="planner-grid">
-        <form class="card" id="inquiry" name="el-segundo-event-inquiry" method="POST" data-netlify="true" netlify-honeypot="company_site" novalidate>
+        <form class="card" id="inquiry" name="el-segundo-event-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot_field" novalidate>
           <input type="hidden" name="form-name" value="el-segundo-event-inquiry">
           <input type="hidden" name="location" value="El Segundo">
           <input type="hidden" name="submission_id" value="">
@@ -169,9 +169,11 @@
             </div>
           </fieldset>
 
-          <div class="hp" aria-hidden="true">
-            <label for="company_site">Leave this field empty</label>
-            <input type="text" id="company_site" name="company_site" tabindex="-1" autocomplete="off">
+          <!-- Honeypot. Hidden with display:none and named so browser autofill and password
+               managers never fill it: a filled honeypot made Send do nothing for real guests. -->
+          <div class="hp" aria-hidden="true" hidden>
+            <label for="bot_field">Leave this field empty</label>
+            <input type="text" id="bot_field" name="bot_field" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
           </div>
 
           <p class="muted" style="font-size:.92rem">We'll use your details only to respond to this inquiry.<span data-config="privacyLink"></span></p>

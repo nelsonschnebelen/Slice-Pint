@@ -29,7 +29,7 @@ Dry-run the message locally. This prints the Slack JSON and does not post:
 DRY_RUN=1 node scripts/dry-run-submission.mjs
 ```
 
-Spam protection is the `company_site` honeypot (`netlify-honeypot`). Each submission carries a `submission_id`, and the page blocks double submits.
+Spam protection is the `bot_field` honeypot (`netlify-honeypot`). Each submission carries a `submission_id`, and the page blocks double submits.
 
 ## Approval switches (`build.py`)
 | Key | Current | Notes |

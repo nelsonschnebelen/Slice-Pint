@@ -172,7 +172,7 @@ export default async (event) => {
       return ack(event);
     }
     const data = payload.data && typeof payload.data === "object" ? payload.data : {};
-    if (filled(data.company_site)) {
+    if (filled(data.bot_field)) {
       console.log("submission-created: skipped honeypot");
       return ack(event);
     }

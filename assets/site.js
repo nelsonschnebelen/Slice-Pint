@@ -107,7 +107,7 @@ form.addEventListener("submit", async e => {
   if (sending || done) return;
   const status = $("status"); status.hidden = true; status.className = "status";
   if (!validate()) return;
-  if ($("company_site").value) return; // honeypot: silently ignore bots
+  if ($("bot_field").value) return; // honeypot: silently ignore bots
 
   const f = new FormData(form);
   const payload = {
@@ -123,7 +123,7 @@ form.addEventListener("submit", async e => {
     occasion: f.get("occasion") || null,
     seating: f.get("seating"),
     notes: (f.get("notes")||"").trim(),
-    company_site: "",
+    bot_field: "",
     attribution: attribution(),
     submitted_at: new Date().toISOString()
   };

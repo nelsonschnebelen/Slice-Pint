@@ -20,7 +20,7 @@ const sample = {
     seating: "Seated",
     notes: "One long table, please.",
     location: "Redondo Beach",
-    company_site: "",
+    bot_field: "",
   },
 };
 
@@ -53,7 +53,7 @@ assert(redondo.text.includes("<@UQP3TMB1S>"), "missing Brittney mention");
 assert(redondo.text.startsWith("<@U8S0R95AS> <@UQP3TMB1S>"), "text fallback should lead with mentions");
 assert(redondo.text.includes("New private event inquiry, Redondo Beach"), "redondo headline");
 assert(redondo.blocks[0].text.text.includes("<@U8S0R95AS>"), "block mention");
-assert(!redondo.text.includes("company_site"), "honeypot must not be listed");
+assert(!redondo.text.includes("bot_field"), "honeypot must not be listed");
 assert(redondo.text.includes("Preferred date: December 12, 2026"), "date format");
 assert(redondo.text.includes("Flexible date: Yes"), "flexible yes");
 const sparse = buildSlackMessage({
@@ -125,7 +125,7 @@ assert(fetchCalls === 0, "posted without webhook");
 assert(missing.lines.some((line) => line === "SLACK_WEBHOOK_URL_SLICEANDPINT is not set"), "missing env warning");
 
 const honeypot = await capture(() => handler({
-  body: JSON.stringify({ payload: { ...sample, data: { ...sample.data, company_site: "http://spam.test" } } }),
+  body: JSON.stringify({ payload: { ...sample, data: { ...sample.data, bot_field: "http://spam.test" } } }),
 }));
 assert(statusOf(honeypot.result) === 200 && fetchCalls === 0, "honeypot should not post");
 
